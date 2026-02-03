@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lâmpada</title>
+    <style>
+        body {
+            background-color: #007bff; /* azul */
+            transition: background-color 0.5s;
+            text-align: center;
+            padding: 50px;
+        }
+        .lampada {
+            position: relative;
+            display: inline-block;
+        }
+        .lampada img {
+            width: 200px;
+            height: auto;
+        }
+        .corda {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 50px;
+            background-color: #666;
+            cursor: pointer;
+        }
+        .frase {
+            font-size: 24px;
+            color: #007bff;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <div class="lampada">
+        <img src="lampada.png" alt="Lâmpada"> <!-- substitua por uma imagem de lâmpada -->
+        <div class="corda"></div>
+    </div>
+    <p class="frase">quantas lâmpadas precisara para ficar claro que eu te quero?</p>
+
+    <script>
+        let corda = document.querySelector('.corda');
+        let body = document.body;
+        let frase = document.querySelector('.frase');
+        let ligado = false;
+
+        corda.addEventListener('click', () => {
+            ligado = !ligado;
+            if (ligado) {
+                body.style.backgroundColor = '#ffff00'; /* amarelo */
+                frase.style.opacity = 1;
+            } else {
+                body.style.backgroundColor = '#007bff'; /* azul */
+                frase.style.opacity = 0;
+            }
+        });
+
+        // Para funcionar no celular
+        corda.addEventListener('touchstart', () => {
+            corda.click();
+        });
+    </script>
+</body>
+</html>
